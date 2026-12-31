@@ -1,0 +1,28 @@
+name: SonarCloud governance
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  govern:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Set the ObjectMapping new code definition to the last 30 days
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          curl --silent --show-error --fail-with-body -X POST \
+            -H "Authorization: Bearer $SONAR_TOKEN" \
+            --data-urlencode "component=project-scorpio_Scorpio.ObjectMapping" \
+            --data-urlencode "key=sonar.leak.period" \
+            --data-urlencode "value=30" \
+            "https://sonarcloud.io/api/settings/set"
+          curl --silent --show-error --fail-with-body -X POST \
+            -H "Authorization: Bearer $SONAR_TOKEN" \
+            --data-urlencode "component=project-scorpio_Scorpio.ObjectMapping" \
+            --data-urlencode "key=sonar.leak.period.type" \
+            --data-urlencode "value=days" \
+            "https://sonarcloud.io/api/settings/set"
