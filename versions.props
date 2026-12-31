@@ -1,0 +1,22 @@
+<Project>
+  <!--
+    The package version and its Scorpio dependency pin are independent.
+    A local development version must never flow into the published dependency range.
+  -->
+  <PropertyGroup>
+    <ScorpioObjectMappingVersionMajor>0</ScorpioObjectMappingVersionMajor>
+    <ScorpioObjectMappingVersionMinor>1</ScorpioObjectMappingVersionMinor>
+    <ScorpioObjectMappingVersionPatch>0</ScorpioObjectMappingVersionPatch>
+    <ScorpioObjectMappingVersionSuffix>preview.1</ScorpioObjectMappingVersionSuffix>
+    <ScorpioObjectMappingVersionBuild>0</ScorpioObjectMappingVersionBuild>
+    <ScorpioObjectMappingVersionPrefix>$(ScorpioObjectMappingVersionMajor).$(ScorpioObjectMappingVersionMinor).$(ScorpioObjectMappingVersionPatch)</ScorpioObjectMappingVersionPrefix>
+    <!-- AssemblyVersion stays compatible within a package line; FileVersion carries the build. -->
+    <ScorpioObjectMappingAssemblyVersion>$(ScorpioObjectMappingVersionPrefix).0</ScorpioObjectMappingAssemblyVersion>
+    <ScorpioObjectMappingFileVersion>$(ScorpioObjectMappingVersionPrefix).$(ScorpioObjectMappingVersionBuild)</ScorpioObjectMappingFileVersion>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ScorpioNuGetVersion>0.1.5</ScorpioNuGetVersion>
+    <ScorpioObjectMappingNuGetVersion>$(ScorpioObjectMappingVersionPrefix)</ScorpioObjectMappingNuGetVersion>
+    <ScorpioObjectMappingNuGetVersion Condition="'$(ScorpioObjectMappingVersionSuffix)' != ''">$(ScorpioObjectMappingVersionPrefix)-$(ScorpioObjectMappingVersionSuffix)</ScorpioObjectMappingNuGetVersion>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <VersionPrefix>$(ScorpioObjectMappingVersionPrefix)</VersionPrefix>
+    <VersionSuffix>$(ScorpioObjectMappingVersionSuffix)</VersionSuffix>
+    <AssemblyVersion>$(ScorpioObjectMappingAssemblyVersion)</AssemblyVersion>
+    <FileVersion>$(ScorpioObjectMappingFileVersion)</FileVersion>
+    <AssemblyTitle>Scorpio ObjectMapping</AssemblyTitle>
+    <Description>Convention-based object mapping abstractions and dispatch for the Scorpio framework.</Description>
+    <PackageTags>Scorpio;ObjectMapping;Mapping;Conventions;Modularity</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(UseLocalProjectReferences)' == 'true'">
+    <ProjectReference Include="$(ScorpioCoreProject)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseLocalProjectReferences)' != 'true'">
+    <PackageReference Include="Scorpio" VersionOverride="$(ScorpioNuGetVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Link="README.md" />
+  </ItemGroup>
+
+</Project>
