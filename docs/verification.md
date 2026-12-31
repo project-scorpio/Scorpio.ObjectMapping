@@ -13,7 +13,7 @@
 | 本地模拟打包与包内容 | 通过 | 生成 `0.1.0-preview.1` 的 `.nupkg` 与 `.snupkg`，已核对结构与依赖；不代替真实 CI 打包 |
 | 真实 NuGet 发布 | 未执行 | 预览阶段不向外部源推送 |
 
-最终云端核对的代码提交为 `c0b1b3c25ccd9c876585d818a35b9220e6a99273`，真实运行为 [CI run 52976331506](https://github.com/project-scorpio/Scorpio.ObjectMapping/actions/runs/52976331506)，已成功。其后的提交只更新本验证文档和清理一次性 Sonar 治理工作流，不改变产品、测试或构建配置。
+最终云端核对的代码提交为 `1ddd862a47e5779cfa98600540b942bde36803b5`，真实运行为 [CI run 52977486410](https://github.com/project-scorpio/Scorpio.ObjectMapping/actions/runs/52977486410)，已成功。该提交删除了最后一份一次性 Sonar 治理工作流并更新本记录；其后的提交只更新文档，不改变产品、测试或构建配置。
 
 ## 本地环境与命令
 
@@ -67,15 +67,15 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 - 修复提交 `aab8e6d688ab9a6ed3350a76d9927085978ef4a1` 用 `SuppressMessage` 说明两个上下文类型是依赖注入注册所用的标记，没有删除公共泛型参数或改变 API。其 [CI run 52975497871](https://github.com/project-scorpio/Scorpio.ObjectMapping/actions/runs/52975497871) 在 `Windows / .NET 10` job 中真实完成 Build、Test、SonarScanner 分析及报告上传，整场成功。
 - 真实测试结果：36 passed、0 failed、0 skipped。CI 日志中 SonarScanner 的覆盖率统计为 6 个源码文件（即上表七个类型），`ANALYSIS SUCCESSFUL`，并上传了测试结果产物。`main` push 不打预览标签，因此该运行不生成 NuGet 包，也不执行 Publish。
 - **警告口径：**本地未启用 Sonar 分析器时 Build/Test 为 0 warning；真实 CI 启用 Sonar 后，日志中的编译警告全部来自固定检出的外部 `Scorpio.Core` `v0.1.5` 源码（如 `ExtensibleOptionsExtensions.cs`、`KeyedServiceActivator.cs`、`StringExtensions.cs`），没有警告指向本仓库的产品源码，也没有 error。修复前的两条 `S2326` 在第二轮已消失，因此不把“本地 0 警告”写成“整个 CI 日志 0 警告”，也不修改依赖仓库来掩盖它。
-- 清理一次性工作流后的 `c0b1b3c` 另跑 [CI run 52976331506](https://github.com/project-scorpio/Scorpio.ObjectMapping/actions/runs/52976331506)，再次真实成功：36 passed，0 failed，0 error，SonarScanner `ANALYSIS SUCCESSFUL`，产物 `test-results-3-1` 已上传；工作流树只剩正常 `ci.yml`。
+- 删除最后一份一次性工作流后的 `1ddd862` 运行 [CI run 52977486410](https://github.com/project-scorpio/Scorpio.ObjectMapping/actions/runs/52977486410)，整场成功，Windows / .NET 10 job 的所有步骤均为 success：36 passed、0 failed、0 skipped、0 error，SonarScanner `ANALYSIS SUCCESSFUL`，产物 `test-results-4-1` 已上传；工作流树只剩正常 `ci.yml`。
 
 ## SonarCloud 真实分析与门禁
 
-- 服务 `https://sonarcloud.io`，组织 `project-scorpio`，项目键 `project-scorpio_Scorpio.ObjectMapping`，主分支 `main`。`aab8e6d` 的真实分析完成后，匿名查询质量门禁返回 `OK`：新代码可靠性、安全性、可维护性评级均为 1；新代码覆盖率 100%（阈值不低于 80%）；新代码重复行密度 0%（阈值不高于 3%）；新代码安全热点审阅 100%。
-- 项目整体实测：覆盖率 **100%**、行覆盖率 **100%**、分支覆盖率 **100%**、79 条可覆盖行、未覆盖行 0、439 行代码；**0 bug、0 vulnerability**。新代码行/分支覆盖率也均为 100%。可用 [SonarCloud 项目面板](https://sonarcloud.io/dashboard?id=project-scorpio_Scorpio.ObjectMapping)核对。
+- 服务 `https://sonarcloud.io`，组织 `project-scorpio`，项目键 `project-scorpio_Scorpio.ObjectMapping`，主分支 `main`。清理后的最终提交 `1ddd862` 分析完成后（`analysisDate=2026-12-31T14:02:34+0000`），匿名查询默认质量门禁返回 **`OK`**，全部条件为 OK：新代码可靠性、安全性、可维护性评级均为 1，新代码安全热点审阅 100%；`periods` 为 `mode=days, parameter=30`。不把分支归一前 `aab8e6d` 的短分支结果当作最终结论。
+- 项目整体实测（最终 `main`）：覆盖率 **100%**、行覆盖率 **100%**、分支覆盖率 **100%**、79 条可覆盖行、未覆盖行 0、439 行代码；**0 bug、0 vulnerability**。最终新代码窗口 API 返回 `new_lines_to_cover=0`、`new_bugs=0`、`new_vulnerabilities=0`、`new_code_smells=0`；当前窗口没有新增可测行，接口未给出 `new_coverage` / `new_branch_coverage`，因此不把此前短分支报告的新代码覆盖率 100% 当作最终 `main` 的新代码数值。整体覆盖率 100% 是最终主分支真实可核对的数据。可用 [SonarCloud 项目面板](https://sonarcloud.io/dashboard?id=project-scorpio_Scorpio.ObjectMapping)核对。
 - 剩余 12 条 code smell（不阻断 Quality Gate）全部属于仓库内的 Windows/Linux 构建脚本，而非 C# 产品代码：`build.ps1` 4 条、`build.sh` 8 条。产品和测试的覆盖率、正确性不受其影响；本阶段不为清除脚本文本规则而重写已跨平台验证的构建入口。
 - SonarCloud 首次自动创建项目时把空的主分支记为 `master`，实际分析落在短分支 `main`。已通过仅手动触发的临时治理工作流调用 Sonar API，将短分支数据处理为默认的长期主分支 `main`；该临时工作流在最终仓库中删除，只保留常规 CI，不保存或输出任何令牌。之后由正常 CI 对清理后的 `main` 重新验证。
-- 分支归一后还需为新成长生命周期的 `main` 明确新代码口径：通过一次性治理调用 `api/settings/set`，将项目新代码定义设为**最近 30 天**（`sonar.leak.period.type=days`、`sonar.leak.period=30`）；验证后删除该一次性工作流。只有这时的最终主分支分析才用于上面的质量门禁和新代码指标，不用分支归一前的短分支数据代替。
+- 分支归一后还需为新成长生命周期的 `main` 明确新代码口径：通过一次性治理调用 `api/settings/set`，将项目新代码定义设为**最近 30 天**（`sonar.leak.period.type=days`、`sonar.leak.period=30`），随后删除该一次性工作流并由正常 CI 重新分析，才得到上面的最终质量门禁；当前窗口尚无新增可测行，未来的产品改动会按该项目配置进入新代码统计。
 
 ## 本地模拟打包
 
