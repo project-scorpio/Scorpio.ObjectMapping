@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace Scorpio.ObjectMapping
 {
     /// <summary>
@@ -29,6 +31,10 @@ namespace Scorpio.ObjectMapping
     /// 
     /// </summary>
     /// <typeparam name="TContext"></typeparam>
+    [SuppressMessage(
+        "Major Code Smell",
+        "S2326:Unused type parameters should be removed",
+        Justification = "The context type selects a distinct mapping configuration through dependency injection.")]
     public interface IAutoObjectMappingProvider<TContext> : IAutoObjectMappingProvider
     {
 

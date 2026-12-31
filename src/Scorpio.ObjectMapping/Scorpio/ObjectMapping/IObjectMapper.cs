@@ -1,4 +1,6 @@
-﻿namespace Scorpio.ObjectMapping
+using System.Diagnostics.CodeAnalysis;
+
+namespace Scorpio.ObjectMapping
 {
     /// <summary>
     /// Defines a simple interface to automatically map objects.
@@ -32,6 +34,10 @@
     /// <summary>
     /// Defines a simple interface to automatically map objects for a specific context.
     /// </summary>
+    [SuppressMessage(
+        "Major Code Smell",
+        "S2326:Unused type parameters should be removed",
+        Justification = "The context type selects a distinct mapper registration through dependency injection.")]
     public interface IObjectMapper<TContext> : IObjectMapper
     {
 
